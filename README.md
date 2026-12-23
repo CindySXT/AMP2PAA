@@ -54,7 +54,7 @@ If the last value is `False`, AMP2PAA will use the CPU. Inference may take consi
 
 ## Model weights
 
-AMP2PAA requires one checkpoint for inference. Download `AMP2PAA_ESM2_650M.bin` (about 2.61 GB) from [Zenodo (DOI: 10.5281/zenodo.25559116)](https://doi.org/10.5281/zenodo.25559116) and save it at the following path relative to the repository root.
+AMP2PAA requires one checkpoint for inference. Download `AMP2PAA_ESM2_650M.bin` (about 2.61 GB) from [Figshare (DOI: 10.6084/m9.figshare.35479966)](https://doi.org/10.6084/m9.figshare.35479966) and save it at the following path relative to the repository root.
 
 ```text
 script/model_weights/AMP2PAA_ESM2_650M.bin
