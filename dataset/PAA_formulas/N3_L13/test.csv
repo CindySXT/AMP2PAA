@@ -1,0 +1,20 @@
+component,distribution,theoretical_sequences
+IWR,I:1; W:1; R:11,156
+IWR,I:1; W:2; R:10,858
+IWR,I:1; W:3; R:9,2860
+IWR,I:1; W:4; R:8,6435
+IWR,I:1; W:5; R:7,10296
+IWR,I:1; W:6; R:6,12012
+IWR,I:1; W:7; R:5,10296
+IWR,I:1; W:8; R:4,6435
+IWR,I:1; W:9; R:3,2860
+IWR,I:1; W:10; R:2,858
+IWR,I:1; W:11; R:1,156
+IWR,I:2; W:1; R:10,858
+IWR,I:2; W:2; R:9,4290
+IWR,I:2; W:3; R:8,12870
+IWR,I:2; W:4; R:7,25740
+IWR,I:2; W:5; R:6,36036
+IWR,I:2; W:6; R:5,36036
+IWR,I:2; W:7; R:4,25740
+IWR,I:2; W:8; R:3,12870
