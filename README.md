@@ -54,14 +54,15 @@ If the last value is `False`, AMP2PAA will use the CPU. Inference may take consi
 
 ## Model weights
 
-The Git repository excludes binary weights. Obtain both files from the project maintainer and place them at the paths below. Together they occupy about 5.2 GB.
+AMP2PAA requires one checkpoint for inference. Download `AMP2PAA_ESM2_650M.bin` (about 2.61 GB) from [Zenodo (DOI: 10.5281/zenodo.25559116)](https://doi.org/10.5281/zenodo.25559116) and save it at the following path relative to the repository root.
 
-| Path | Contents |
-| --- | --- |
-| `src/esm_model/pytorch_model.bin` | Base ESM-2 weights |
-| `script/model_weights/multitask_esm2_cv900.bin` | Fine-tuned regression weights for four targets |
+```text
+script/model_weights/AMP2PAA_ESM2_650M.bin
+```
 
-Keep the configuration files and vocabulary in `src/esm_model/` alongside the base weights.
+This checkpoint contains the full fine-tuned ESM-2 model and the regression head for all four targets. You do not need to download the original ESM-2 weights (`pytorch_model.bin`).
+
+Keep the configuration and tokenizer files in `src/esm_model/`. AMP2PAA builds the model from `config.json` and loads the checkpoint locally.
 
 ## Run the example
 

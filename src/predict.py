@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 import torch
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
+from transformers import AutoConfig, AutoModelForSequenceClassification, AutoTokenizer
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_DIR = ROOT / "src/esm_model"
@@ -13,11 +13,12 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 @lru_cache(maxsize=1)
 def load_model():
-    weights = Path(os.getenv("REG_MODEL_PATH", ROOT / "script/model_weights/multitask_esm2_cv900.bin"))
+    weights = Path(os.getenv("REG_MODEL_PATH", ROOT / "script/model_weights/AMP2PAA_ESM2_650M.bin"))
     if not weights.is_file():
         raise FileNotFoundError(weights)
     tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR, model_max_length=20)
-    model = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR, num_labels=4)
+    config = AutoConfig.from_pretrained(MODEL_DIR, num_labels=4)
+    model = AutoModelForSequenceClassification.from_config(config)
     state = torch.load(weights, map_location="cpu", weights_only=True)
     model.load_state_dict({k.replace("model.", "", 1): v for k, v in state.items()})
     print(f"Loaded {weights} on {DEVICE}")
